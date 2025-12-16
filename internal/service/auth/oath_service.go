@@ -8,13 +8,16 @@ import (
 	"golang.org/x/oauth2"
 )
 
+type OauthService struct {
+	Oath2Store types.UserStoreProviders
 
-
-func NewOath2Service(store types.UserStoreProviders ) *AuthService {
-	return &AuthService{Oath2Store: store}
 }
 
-func (s *AuthService) LoginWithOath(ctx context.Context, payload *types.GoogleUserInfo) (int, error) {
+func NewOath2Service(store types.UserStoreProviders ) *OauthService {
+	return &OauthService{Oath2Store: store}
+}
+
+func (s *OauthService) LoginWithOath(ctx context.Context, payload *types.GoogleUserInfo) (int, error) {
 
 	userID, err := s.Oath2Store.GetOrCreateCoreUser(ctx,payload)
 
@@ -24,7 +27,7 @@ func (s *AuthService) LoginWithOath(ctx context.Context, payload *types.GoogleUs
 	return userID , nil
 }
 
-func (s *AuthService) StoreUserAndToken(ctx context.Context, token *oauth2.Token, userInfo *types.GoogleUserInfo, coreUserId int) (int, error) {
+func (s *OauthService) StoreUserAndToken(ctx context.Context, token *oauth2.Token, userInfo *types.GoogleUserInfo, coreUserId int) (int, error) {
 
 	userProviders := types.UserProviders{
 		UserID: coreUserId,

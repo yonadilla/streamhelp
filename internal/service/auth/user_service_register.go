@@ -8,7 +8,6 @@ import (
 
 type AuthService struct {
 	Store types.UserStore
-	Oath2Store types.UserStoreProviders
 }
 
 func NewAuthService (store types.UserStore) *AuthService {
@@ -18,8 +17,8 @@ func NewAuthService (store types.UserStore) *AuthService {
 func (s *AuthService) Register(ctx context.Context, payload types.RegisterUserPayload,) error {
 
 	_ ,err := s.Store.GetUserByEmail(ctx, payload.Email)
-	if err == nil {
-		return fmt.Errorf("email %s already registered", payload.Email)
+	if err != nil {
+		return fmt.Errorf("email %s already registered and error is : %s", payload.Email, err)
 	}
 
 	password := payload.Password

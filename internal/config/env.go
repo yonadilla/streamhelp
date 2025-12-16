@@ -14,12 +14,7 @@ var (
 	
 
 type Config struct {
-	DB_USER           			string
-	DB_PASS           			string
-	DB_HOST           			string
-	DB_PORT           			string
-	DB_NAME           			string
-	DB_SSLMODE        			string
+	DB_ADDRESS					string
 	JWTExpirationInSecond 		int64
 	JWTSecret 					string
 }
@@ -48,12 +43,7 @@ func init() {
 
 func LoadConfig() Config {
 	return Config{
-		DB_USER: os.Getenv("DB_USER"),
-		DB_PASS: os.Getenv("DB_PASS"),
-		DB_HOST: os.Getenv("DB_HOST"),
-		DB_PORT: os.Getenv("DB_PORT"),
-		DB_NAME: os.Getenv("DB_NAME"),
-		DB_SSLMODE: os.Getenv("DB_SSLMODE"),
+		DB_ADDRESS:    os.Getenv("DB_ADDRESS"),
 		JWTExpirationInSecond:  getEnvAsInt("JWTExpirationInSecond", 3600 * 24 * 7),
 		JWTSecret: os.Getenv("JWTSecret"),
 	}

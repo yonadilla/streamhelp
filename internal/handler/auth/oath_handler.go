@@ -18,7 +18,7 @@ import (
 
 
 type Oath2Handler struct {
-	Oath2Service *service.AuthService
+	Oath2Service *service.OauthService
 }
 
 type OauthStore struct {
@@ -27,7 +27,7 @@ type OauthStore struct {
 }
 
 
-func NewOathHandler(store *service.AuthService) *Oath2Handler {
+func NewOathHandler(store *service.OauthService) *Oath2Handler {
 	return &Oath2Handler{Oath2Service: store}
 }
 

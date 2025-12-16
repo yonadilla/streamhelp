@@ -27,9 +27,10 @@ passwordRaw := "123456"
 		Password: &hashedPasswordStr, 
 	}
 	userStore := &mockUserStore{
-		  UserToReturn: validUser, 
+		UserToReturn: validUser, 
         ErrorToReturn: nil, 
 	}
+	
 	service := service.NewAuthService(userStore)
 	handler := handler.NewHandler(service)
 

@@ -13,8 +13,7 @@ import (
 
 func main() {
 	cfg := config.LoadConfig()
-	dsn := fmt.Sprintf("postgres://%s:%s@%s:%s/%s?sslmode=%s",
-    cfg.DB_USER, cfg.DB_PASS, cfg.DB_HOST, cfg.DB_PORT, cfg.DB_NAME, cfg.DB_SSLMODE,)
+	dsn := fmt.Sprintf("%s", cfg.DB_ADDRESS)
 	m, _ := migrate.New("file://internal/db/migrate/migrations", dsn)
 		
 	if len(os.Args) < 2 {

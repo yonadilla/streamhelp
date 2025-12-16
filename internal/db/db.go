@@ -11,10 +11,7 @@ import (
 
 func NewPostgreSQLStorage(cfg config.Config) (*pgxpool.Pool, error) {
 	cfg = config.LoadConfig()
-	dsn := fmt.Sprintf(
-    "postgres://%s:%s@%s:%s/%s?sslmode=%s",
-    cfg.DB_USER, cfg.DB_PASS, cfg.DB_HOST, cfg.DB_PORT, cfg.DB_NAME, cfg.DB_SSLMODE,
-)
+	dsn := fmt.Sprintf("%s", cfg.DB_ADDRESS)
 
 	config, err := pgxpool.ParseConfig(dsn)
 	if err != nil {
